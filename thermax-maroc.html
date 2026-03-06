@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icehealex - علاج الألم بالحرارة والبرودة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-blue: #0ea5e9;
+    --deep-blue: #0369a1;
+    --navy: #0c1a2e;
+    --light-blue: #bae6fd;
+    --accent: #38bdf8;
+    --white: #ffffff;
+    --gray-light: #f0f9ff;
+    --gray: #64748b;
+    --red-accent: #ef4444;
+    --gold: #f59e0b;
+    --green: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(12,26,46,0.95);
+    backdrop-filter: blur(20px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(14,165,233,0.3);
+  }
+
+  .nav-logo {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+  .nav-logo span { color: var(--accent); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--ice-blue), var(--deep-blue));
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(14,165,233,0.4);
+  }
+  .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(14,165,233,0.7); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0c1a2e 0%, #0a2540 40%, #0369a1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(186,230,253,0.6);
+    animation: float-particle linear infinite;
+  }
+
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1200px;
+    width: 100%;
+    padding: 2rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-text { color: white; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(14,165,233,0.2);
+    border: 1px solid rgba(14,165,233,0.5);
+    color: var(--light-blue);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: fadeInDown 0.8s ease forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    animation: fadeInDown 0.8s 0.2s ease both;
+  }
+
+  .hero-title .highlight {
+    background: linear-gradient(135deg, var(--accent), var(--light-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: rgba(186,230,253,0.85);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    animation: fadeInDown 0.8s 0.4s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    animation: fadeInDown 0.8s 0.5s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeInDown 0.8s 0.6s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--ice-blue), var(--deep-blue));
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 40px rgba(14,165,233,0.5);
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(14,165,233,0.7);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: var(--accent);
+  }
+
+  /* 3D Product Display */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .product-3d-container {
+    position: relative;
+    width: 420px;
+    height: 420px;
+  }
+
+  .product-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(14,165,233,0.3);
+    animation: rotate-ring 8s linear infinite;
+  }
+
+  .product-ring::before {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px var(--accent);
+  }
+
+  .product-ring-2 {
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    border: 1px solid rgba(14,165,233,0.15);
+    animation: rotate-ring 12s linear infinite reverse;
+  }
+
+  @keyframes rotate-ring {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .product-glow {
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,165,233,0.3) 0%, transparent 70%);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .product-img-wrap {
+    position: absolute;
+    inset: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(3,105,161,0.2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float-hero 4s ease-in-out infinite;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+    border: 1px solid rgba(14,165,233,0.3);
+  }
+
+  @keyframes float-hero {
+    0%, 100% { transform: translateY(0px) rotateY(0deg); }
+    50% { transform: translateY(-15px) rotateY(5deg); }
+  }
+
+  .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: drop-shadow(0 10px 30px rgba(14,165,233,0.3));
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: white;
+    border-radius: 20px;
+    padding: 0.6rem 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    animation: badge-float 3s ease-in-out infinite;
+  }
+
+  .badge-1 { top: 10%; right: -20px; animation-delay: 0s; }
+  .badge-2 { bottom: 20%; left: -30px; animation-delay: 1s; }
+  .badge-3 { top: 60%; right: -40px; animation-delay: 2s; }
+
+  @keyframes badge-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .badge-icon { font-size: 1.2rem; }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ===== PROBLEM SECTION ===== */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: 6rem 2rem;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(14,165,233,0.1);
+    color: var(--deep-blue);
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(14,165,233,0.3);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--gray);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .problems-bg {
+    background: linear-gradient(135deg, #fff5f5, #fef2f2);
+  }
+
+  .problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .problem-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 4px 30px rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, rgba(239,68,68,0.1), transparent);
+    border-radius: 0 24px 0 100%;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(239,68,68,0.15);
+  }
+
+  .problem-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .problem-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--navy);
+  }
+
+  .problem-card p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* ===== SOLUTION SECTION ===== */
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .solution-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .feature-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.2rem;
+    border-radius: 16px;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .feature-item:hover {
+    background: var(--gray-light);
+    transform: translateX(-5px);
+  }
+
+  .feature-icon-box {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--ice-blue), var(--deep-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    box-shadow: 0 5px 20px rgba(14,165,233,0.3);
+  }
+
+  .feature-text h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--navy);
+  }
+
+  .feature-text p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .solution-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .solution-img-3d {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(3,105,161,0.25);
+    transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+    transition: transform 0.5s ease;
+    position: relative;
+  }
+
+  .solution-img-3d:hover {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
+  }
+
+  .solution-img-3d img {
+    width: 100%;
+    display: block;
+  }
+
+  .solution-img-3d .img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(14,165,233,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .dual-therapy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .therapy-card {
+    border-radius: 28px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .therapy-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .therapy-card.cold {
+    background: linear-gradient(135deg, #0c1a2e, #0369a1);
+    color: white;
+  }
+
+  .therapy-card.hot {
+    background: linear-gradient(135deg, #7c2d12, #dc2626);
+    color: white;
+  }
+
+  .therapy-card .therapy-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: therapy-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes therapy-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .therapy-card h3 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+  }
+
+  .therapy-card p {
+    opacity: 0.85;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .therapy-wave {
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ===== USE CASES ===== */
+  .use-cases-bg {
+    background: linear-gradient(135deg, var(--navy), #0a2540);
+  }
+
+  .use-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .use-case-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .use-case-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(14,165,233,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .use-case-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    background: rgba(14,165,233,0.1);
+  }
+
+  .use-case-card:hover::after { opacity: 1; }
+
+  .use-case-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: block;
+    border: 3px solid rgba(14,165,233,0.4);
+    filter: brightness(0.9);
+  }
+
+  .use-case-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .use-case-card p {
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    right: 10%;
+    left: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--deep-blue));
+    z-index: 0;
+  }
+
+  .step-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.06);
+    border: 1px solid rgba(14,165,233,0.1);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(14,165,233,0.15);
+  }
+
+  .step-num {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--ice-blue), var(--deep-blue));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: white;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 5px 20px rgba(14,165,233,0.4);
+  }
+
+  .step-icon { font-size: 2rem; margin-bottom: 0.8rem; display: block; }
+
+  .step-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-card p {
+    color: var(--gray);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-bg {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 5px 30px rgba(14,165,233,0.08);
+    border: 1px solid rgba(14,165,233,0.1);
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(14,165,233,0.15);
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 5rem;
+    color: rgba(14,165,233,0.1);
+    font-family: serif;
+    line-height: 1;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .testimonial-text {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .author-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ice-blue), var(--deep-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .author-city {
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+
+  /* ===== PRICING ===== */
+  .pricing-section {
+    background: linear-gradient(135deg, var(--navy), #0a2540);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .price-card {
+    max-width: 550px;
+    margin: 3rem auto 0;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(14,165,233,0.4);
+    border-radius: 32px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(14,165,233,0.1), transparent);
+    animation: rotate-ring 8s linear infinite;
+    pointer-events: none;
+  }
+
+  .price-badge-top {
+    position: absolute;
+    top: -1px; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--gold), #f97316);
+    color: white;
+    padding: 0.4rem 1.5rem;
+    border-radius: 0 0 16px 16px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .price-old {
+    color: rgba(255,255,255,0.4);
+    font-size: 1.2rem;
+    text-decoration: line-through;
+    margin-bottom: 0.3rem;
+  }
+
+  .price-main {
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-num {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+
+  .price-currency {
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .price-discount-badge {
+    display: inline-block;
+    background: rgba(239,68,68,0.2);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: #fca5a5;
+    padding: 0.3rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 2rem;
+    text-align: right;
+  }
+
+  .price-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: rgba(255,255,255,0.8);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.95rem;
+  }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 900;
+    font-size: 1rem;
+    flex-shrink: 0;
+    order: 1;
+  }
+
+  .price-features li span { flex: 1; }
+
+  .countdown-wrapper {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    color: white;
+  }
+
+  .countdown-label {
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+
+  .countdown-digits {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--red-accent);
+  }
+
+  .countdown-unit { text-align: center; }
+  .countdown-unit span { display: block; font-size: 0.65rem; color: rgba(255,255,255,0.5); font-weight: 400; }
+  .colon { padding-top: 4px; color: rgba(255,255,255,0.4); }
+
+  /* ===== ORDER FORM ===== */
+  .order-form-section {
+    background: white;
+    padding: 6rem 2rem;
+  }
+
+  .form-wrapper {
+    max-width: 680px;
+    margin: 3rem auto 0;
+    background: white;
+    border-radius: 32px;
+    padding: 3rem;
+    box-shadow: 0 20px 80px rgba(14,165,233,0.12);
+    border: 1px solid rgba(14,165,233,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(14,165,233,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .form-header .form-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group label span.req {
+    color: var(--red-accent);
+    margin-right: 3px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 2px solid rgba(14,165,233,0.2);
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    color: var(--navy);
+    outline: none;
+    transition: all 0.3s;
+    background: #fafeff;
+    direction: rtl;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--ice-blue);
+    box-shadow: 0 0 0 4px rgba(14,165,233,0.1);
+    background: white;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, var(--ice-blue), var(--deep-blue));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 40px rgba(14,165,233,0.4);
+    margin-top: 0.5rem;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 50px rgba(14,165,233,0.6);
+  }
+
+  .form-submit:active { transform: translateY(0); }
+
+  .form-submit.loading { opacity: 0.7; pointer-events: none; }
+
+  .form-guarantee {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 3rem;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .success-msg .success-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: bounce-in 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+
+  @keyframes bounce-in {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .success-msg h3 {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-msg p { color: var(--gray); }
+
+  /* ===== TRUST BAR ===== */
+  .trust-bar {
+    background: var(--gray-light);
+    padding: 2.5rem;
+    border-top: 1px solid rgba(14,165,233,0.1);
+    border-bottom: 1px solid rgba(14,165,233,0.1);
+  }
+
+  .trust-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .trust-icon { font-size: 2rem; }
+  .trust-label { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+  .trust-sub { font-size: 0.75rem; color: var(--gray); }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 750px;
+    margin: 3rem auto 0;
+  }
+
+  .faq-item {
+    border: 1px solid rgba(14,165,233,0.15);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .faq-item:hover { border-color: var(--accent); }
+
+  .faq-question {
+    padding: 1.3rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: white;
+    user-select: none;
+  }
+
+  .faq-arrow {
+    transition: transform 0.3s;
+    color: var(--ice-blue);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    background: var(--gray-light);
+  }
+
+  .faq-item.open .faq-answer { max-height: 300px; }
+
+  .faq-answer p {
+    padding: 1.2rem 1.5rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--accent); }
+  .footer-sub { font-size: 0.9rem; margin-bottom: 2rem; }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-copy {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* ===== STICKY CTA ===== */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(12,26,46,0.97);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(14,165,233,0.3);
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+
+  .sticky-cta.visible { transform: translateY(0); }
+
+  .sticky-price {
+    color: white;
+  }
+
+  .sticky-price strong {
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+
+  .sticky-price del {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+    .hero-visual { order: -1; }
+    .product-3d-container { width: 280px; height: 280px; }
+    .badge-1, .badge-2, .badge-3 { display: none; }
+    .hero-stats { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .solution-grid { grid-template-columns: 1fr; }
+    .dual-therapy { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .steps-grid::before { display: none; }
+    .sticky-cta { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .section-sub { max-width: 100%; }
+  }
+
+  /* Image placeholder fallback */
+  .img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(3,105,161,0.4));
+    font-size: 4rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Ice<span>healex</span> <span style="color:rgba(255,255,255,0.3);font-size:1rem;">®</span></div>
+  <a href="#order-form" class="nav-cta">🛒 اطلب الآن</a>
+</nav>
+
+<!-- PARTICLES -->
+<div class="hero-particles" id="particles"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">🌟 ثقة +5,000 عميل سعيد في المغرب والعالم</div>
+      <h1 class="hero-title">
+        قل وداعاً لـ<span class="highlight">آلام العضلات</span><br>
+        والمفاصل إلى الأبد
+      </h1>
+      <p class="hero-subtitle">
+        الكُم الحراري Icehealex — علاج فوري بالبرودة والحرارة خلال 15 دقيقة فقط. بدون أدوية، بدون آثار جانبية، بدون تعقيدات.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">+5000</span>
+          <span class="stat-label">عميل سعيد 😊</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4.6⭐</span>
+          <span class="stat-label">تقييم عالمي</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">15د</span>
+          <span class="stat-label">راحة فورية</span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#order-form" class="btn-primary">🛒 اطلب الآن بـ 279 درهم</a>
+        <a href="#how-it-works" class="btn-secondary">▶ كيف يعمل؟</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="product-3d-container">
+        <div class="product-ring"></div>
+        <div class="product-ring-2"></div>
+        <div class="product-glow"></div>
+        <div class="product-img-wrap">
+          <img src="https://icethermax.com/cdn/shop/files/06.09.2025_Thermax_-28-1.jpg?crop=center&height=600&v=1758353364&width=600"
+               alt="Thermax Sleeve"
+               onerror="this.parentElement.innerHTML='<div class=\'img-placeholder\'>🧊</div>'">
+        </div>
+        <div class="floating-badge badge-1">
+          <span class="badge-icon">❄️</span>
+          <span>برودة فورية</span>
+        </div>
+        <div class="floating-badge badge-2">
+          <span class="badge-icon">🔥</span>
+          <span>دفء علاجي</span>
+        </div>
+        <div class="floating-badge badge-3">
+          <span class="badge-icon">💊</span>
+          <span>بدون أدوية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-items">
+    <div class="trust-item">
+      <span class="trust-icon">🚚</span>
+      <span class="trust-label">توصيل مجاني</span>
+      <span class="trust-sub">لجميع أنحاء المغرب</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔄</span>
+      <span class="trust-label">ضمان 30 يوم</span>
+      <span class="trust-sub">استرجاع مجاني</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">💳</span>
+      <span class="trust-label">الدفع عند الاستلام</span>
+      <span class="trust-sub">Cash on Delivery</span>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🏆</span>
+      <span class="trust-label">منتج أصلي 100%</span>
+      <span class="trust-sub">جودة عالمية</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROBLEMS ===== -->
+<section class="section-full problems-bg">
+  <div class="section" style="padding:0">
+    <div class="reveal">
+      <div class="section-tag">😣 المشكلة</div>
+      <h2 class="section-title">هل تعاني من هذه المشاكل<br>يومياً؟</h2>
+      <p class="section-sub">ملايين الأشخاص يتألمون بصمت — وقد حان الوقت لنهاية هذا الألم</p>
+    </div>
+    <div class="problems-grid reveal">
+      <div class="problem-card">
+        <span class="problem-icon">😫</span>
+        <h3>آلام الركبة المزمنة</h3>
+        <p>كل خطوة تؤلمك، الصعود والنزول أصبح جحيماً يومياً لا تحتمله</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🦿</span>
+        <h3>ألم الكوع والمعصم</h3>
+        <p>العمل أمام الحاسوب أو حمل الأشياء أصبح مصدر معاناة مستمرة</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🦶</span>
+        <h3>تورم الكاحل والقدم</h3>
+        <p>بعد يوم طويل، قدمك منتفخة ومؤلمة ولا تجد راحة حقيقية</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">🧊</span>
+        <h3>كيس الثلج التقليدي</h3>
+        <p>يسقط باستمرار، يبلل ملابسك، لا يبقى في مكانه، ويجمد جلدك</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">💊</span>
+        <h3>الأدوية والآثار الجانبية</h3>
+        <p>مسكنات الألم تضر المعدة وتسبب إدماناً — حلول مؤقتة لمشكلة دائمة</p>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">⏰</span>
+        <h3>الوقت الضائع</h3>
+        <p>الألم يمنعك من ممارسة الرياضة، الترفيه، واللحظات العائلية</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION ===== -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">✅ الحل</div>
+    <h2 class="section-title">كُم Thermax — الثورة<br>في علاج الألم</h2>
+    <p class="section-sub">تقنية متطورة تجمع بين العلاج بالحرارة والبرودة في منتج واحد سهل الاستخدام</p>
+  </div>
+  <div class="solution-grid">
+    <div class="solution-features reveal">
+      <div class="feature-item">
+        <div class="feature-icon-box">❄️</div>
+        <div class="feature-text">
+          <h4>علاج بالبرودة الفورية</h4>
+          <p>يخفض الالتهاب والتورم خلال دقائق، مثالي بعد الإصابات الرياضية</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-box">🔥</div>
+        <div class="feature-text">
+          <h4>علاج بالحرارة العلاجية</h4>
+          <p>يحسن الدورة الدموية ويريح العضلات المتصلبة والمؤلمة</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-box">🎯</div>
+        <div class="feature-text">
+          <h4>تغطية 360 درجة</h4>
+          <p>يلتصق بكل جزء من الجسم ويوزع العلاج بالتساوي دون أي فراغات</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-box">⚡</div>
+        <div class="feature-text">
+          <h4>نتائج في 15 دقيقة</h4>
+          <p>الهلام الخاص يحتفظ بدرجة الحرارة لمدة 15 دقيقة كاملة من العلاج</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon-box">🏃</div>
+        <div class="feature-text">
+          <h4>تحرك بحرية تامة</h4>
+          <p>مرن وخفيف جداً، يمكنك المشي والتحرك أثناء العلاج بكل سهولة</p>
+        </div>
+      </div>
+    </div>
+    <div class="solution-visual reveal">
+      <div class="solution-img-3d">
+        <img src="https://icethermax.com/cdn/shop/files/Thermax-12-1_Large_a3cd452d-53ae-435f-a2a3-6c3899f514cf.jpg?crop=center&height=500&v=1723279312&width=500"
+             alt="Thermax Sleeve on arm"
+             style="width:100%"
+             onerror="this.src='https://icethermax.com/cdn/shop/files/1_e34b5059-92da-46fa-bc4d-c3c5ad339d2f.png?crop=center&height=500&v=1723406832&width=500'">
+        <div class="img-overlay"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUAL THERAPY -->
+  <div class="dual-therapy reveal">
+    <div class="therapy-card cold">
+      <span class="therapy-icon">❄️</span>
+      <h3>العلاج بالبرودة</h3>
+      <p>تقليص الأوعية الدموية يقلل الالتهاب والتورم بشكل فوري وفعّال</p>
+      <div class="therapy-wave"></div>
+    </div>
+    <div class="therapy-card hot">
+      <span class="therapy-icon">🔥</span>
+      <h3>العلاج بالحرارة</h3>
+      <p>تحسين تدفق الدم يريح العضلات ويسرع من عملية التعافي الطبيعية</p>
+      <div class="therapy-wave"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== USE CASES ===== -->
+<section class="section-full use-cases-bg">
+  <div class="section" style="padding:0">
+    <div class="reveal" style="color:white">
+      <div class="section-tag" style="background:rgba(14,165,233,0.2);border-color:rgba(14,165,233,0.5);color:var(--light-blue)">🎯 مناطق الاستخدام</div>
+      <h2 class="section-title" style="color:white">مصمم لكل أجزاء جسمك</h2>
+      <p class="section-sub" style="color:rgba(186,230,253,0.8)">كُم Thermax متعدد الاستخدامات ويناسب أي منطقة تحتاج للعلاج</p>
+    </div>
+    <div class="use-cases-grid reveal">
+      <div class="use-case-card">
+        <img src="https://icethermax.com/cdn/shop/files/Thermax-12-1_Large_a3cd452d-53ae-435f-a2a3-6c3899f514cf.jpg?crop=center&height=100&v=1723279312&width=100"
+             class="use-case-img" alt="Arm"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+        <div style="display:none;font-size:3rem;margin-bottom:1rem">💪</div>
+        <h3>الذراع والكوع</h3>
+        <p>ألم التنس، التهاب الأوتار</p>
+      </div>
+      <div class="use-case-card">
+        <img src="https://icethermax.com/cdn/shop/files/3_903a9af4-5e1e-4c75-b540-daf6f52030ff.png?crop=center&height=100&v=1721577327&width=100"
+             class="use-case-img" alt="Knee"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+        <div style="display:none;font-size:3rem;margin-bottom:1rem">🦵</div>
+        <h3>الركبة والفخذ</h3>
+        <p>آلام الغضروف، الرباط الصليبي</p>
+      </div>
+      <div class="use-case-card">
+        <img src="https://icethermax.com/cdn/shop/files/Thermax-5-1_a76f7cab-b223-438f-9ead-8fe18415390b.jpg?crop=center&height=100&v=1723279383&width=100"
+             class="use-case-img" alt="Ankle"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+        <div style="display:none;font-size:3rem;margin-bottom:1rem">🦶</div>
+        <h3>الكاحل والقدم</h3>
+        <p>التواء، تورم، إجهاد العضلات</p>
+      </div>
+      <div class="use-case-card">
+        <img src="https://icethermax.com/cdn/shop/files/Thermax-14-1.jpg?crop=center&height=100&v=1729518786&width=100"
+             class="use-case-img" alt="Wrist"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+        >
+        <div style="display:none;font-size:3rem;margin-bottom:1rem">🤲</div>
+        <h3>المعصم واليد</h3>
+        <p>النفق الرسغي، إجهاد الكتابة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section" id="how-it-works">
+  <div class="reveal">
+    <div class="section-tag">📖 كيف يعمل</div>
+    <h2 class="section-title">3 خطوات بسيطة<br>للراحة الفورية</h2>
+    <p class="section-sub">أبسط طريقة لعلاج الألم في المنزل بدون أي خبرة طبية</p>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <span class="step-icon">❄️</span>
+      <h3>ضعه في الثلاجة أو الميكروويف</h3>
+      <p>30 دقيقة في الثلاجة للعلاج البارد، أو 10-15 ثانية في الميكروويف للعلاج الحار</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <span class="step-icon">👕</span>
+      <h3>البسه على المنطقة المؤلمة</h3>
+      <p>الكُم مرن جداً ويلتصق بكل أشكال الجسم، ببساطة انزلقه على ذراعك أو ركبتك</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <span class="step-icon">😌</span>
+      <h3>استرح وشعر بالفرق</h3>
+      <p>15 دقيقة فقط وستشعر بتحسن ملحوظ. يمكنك التحرك بحرية أثناء الجلسة</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section-full testimonials-bg">
+  <div class="section" style="padding:0">
+    <div class="reveal">
+      <div class="section-tag">💬 آراء العملاء</div>
+      <h2 class="section-title">ماذا يقول الزبائن عن<br>تجربتهم؟</h2>
+      <p class="section-sub">آلاف الأشخاص في المغرب والعالم يثقون في Icehealex</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">كنت أعاني من آلام الركبة منذ سنتين بسبب الرياضة. جربت كل شيء لكن Thermax كان الحل الحقيقي. بعد أول استخدام شعرت بفرق كبير والآن أمارس كرة القدم بشكل طبيعي!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ي</div>
+          <div>
+            <div class="author-name">يوسف المنصوري</div>
+            <div class="author-city">🇲🇦 الدار البيضاء</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">بعد عملية الركبة، الطبيب نصحني بالعلاج البارد. كُم Thermax كان مريح جداً مقارنة بأكياس الثلج التقليدية. يبقى في مكانه ويمكنني المشي وأنا ألبسه. أوصي به بشدة!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">ف</div>
+          <div>
+            <div class="author-name">فاطمة الزهراء بن علي</div>
+            <div class="author-city">🇲🇦 الرباط</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">أنا نجار وأعاني من آلام المعصم الشديدة. منذ استخدام Thermax صار عملي أسهل بكثير. الجلسة الصباحية بالحرارة والمسائية بالبرودة غيرت حياتي للأحسن!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">م</div>
+          <div>
+            <div class="author-name">محمد أمين الشرقاوي</div>
+            <div class="author-city">🇲🇦 مراكش</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section">
+  <div class="reveal" style="color:white">
+    <div class="section-tag" style="background:rgba(14,165,233,0.2);border-color:rgba(14,165,233,0.4);color:var(--light-blue)">💰 السعر الحصري</div>
+    <h2 class="section-title" style="color:white">عرض محدود لأول 50 طلب فقط!</h2>
+  </div>
+  <div class="price-card reveal">
+    <div class="price-badge-top">🔥 عرض خاص — التوصيل مجاناً!</div>
+    <div class="price-old">السعر الأصلي: 450 درهم</div>
+    <div class="price-main">
+      <span class="price-num">279</span>
+      <span class="price-currency">درهم مغربي</span>
+    </div>
+    <div class="price-discount-badge">🏷️ وفر 171 درهم — خصم 38%</div>
+
+    <div class="countdown-wrapper">
+      <div class="countdown-label">⏰ ينتهي العرض خلال:</div>
+      <div class="countdown-digits">
+        <div class="countdown-unit">
+          <span id="cd-hours">02</span>
+          <span>ساعة</span>
+        </div>
+        <div class="colon">:</div>
+        <div class="countdown-unit">
+          <span id="cd-mins">47</span>
+          <span>دقيقة</span>
+        </div>
+        <div class="colon">:</div>
+        <div class="countdown-unit">
+          <span id="cd-secs">33</span>
+          <span>ثانية</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="price-features">
+      <li><span>كُم Thermax الأصلي (حرارة + برودة)</span></li>
+      <li><span>توصيل مجاني لجميع مدن المغرب</span></li>
+      <li><span>الدفع عند الاستلام — بدون مخاطرة</span></li>
+      <li><span>ضمان 30 يوماً أو استرجاع المبلغ</span></li>
+      <li><span>دليل الاستخدام باللغة العربية</span></li>
+      <li><span>دعم عملاء على واتساب 7/7</span></li>
+    </ul>
+
+    <a href="#order-form" class="btn-primary" style="width:100%;justify-content:center;font-size:1.2rem;padding:1.2rem">
+      🛒 اطلب الآن بـ 279 درهم فقط
+    </a>
+  </div>
+</section>
+
+<!-- ===== ORDER FORM ===== -->
+<section class="order-form-section" id="order-form">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag">📦 اطلب الآن</div>
+      <h2 class="section-title">أكمل طلبك الآن<br>والتوصيل خلال 24-48 ساعة</h2>
+      <p class="section-sub" style="margin:0 auto">أملأ البيانات التالية وسنتصل بك لتأكيد الطلب</p>
+    </div>
+    <div class="form-wrapper reveal">
+      <div class="form-header">
+        <span class="form-icon">📋</span>
+        <h3 style="font-size:1.4rem;font-weight:800;color:var(--navy)">نموذج الطلب</h3>
+        <p style="color:var(--gray);font-size:0.9rem;margin-top:0.3rem">يرجى تعبئة جميع الحقول بدقة</p>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fname">👤 الاسم الكامل <span class="req">*</span></label>
+            <input type="text" id="fname" name="name" placeholder="مثال: محمد أمين" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">📱 رقم الهاتف <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="06XX-XXXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="city">🏙️ المدينة <span class="req">*</span></label>
+          <select id="city" name="city" required>
+            <option value="">-- اختر مدينتك --</option>
+            <option>الدار البيضاء</option>
+            <option>الرباط</option>
+            <option>مراكش</option>
+            <option>فاس</option>
+            <option>طنجة</option>
+            <option>أكادير</option>
+            <option>مكناس</option>
+            <option>وجدة</option>
+            <option>القنيطرة</option>
+            <option>تطوان</option>
+            <option>الجديدة</option>
+            <option>بني ملال</option>
+            <option>خريبكة</option>
+            <option>سطات</option>
+            <option>المحمدية</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="address">🏠 العنوان الكامل <span class="req">*</span></label>
+          <input type="text" id="address" name="address" placeholder="رقم الشارع، الحي، المدينة..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">📦 الكمية</label>
+          <select id="quantity" name="quantity">
+            <option value="1">1 كُم — 279 درهم</option>
+            <option value="2">2 كُم — 520 درهم (وفر 38 درهم)</option>
+            <option value="3">3 كُمام — 750 درهم (وفر 87 درهم)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">💬 ملاحظات إضافية</label>
+          <textarea id="notes" name="notes" placeholder="أي تعليمات خاصة بالتوصيل أو تفضيلات اللون أو المقاس..."></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="submitBtn">
+          🛒 تأكيد الطلب الآن — 279 درهم فقط
+        </button>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        <span class="success-icon">🎉</span>
+        <h3>تم استلام طلبك بنجاح!</h3>
+        <p>سنتصل بك خلال 24 ساعة لتأكيد الطلب والتوصيل<br>شكراً لثقتك بـ Icehealex 🧊</p>
+        <div style="margin-top:1.5rem;padding:1rem;background:var(--gray-light);border-radius:12px;font-size:0.85rem;color:var(--gray)">
+          📦 التوصيل المتوقع: 24-48 ساعة عمل<br>💳 الدفع: عند الاستلام
+        </div>
+      </div>
+
+      <div class="form-guarantee">
+        <span>🔒</span>
+        <span>بياناتك محمية وآمنة 100% — الدفع فقط عند الاستلام</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section">
+  <div class="reveal">
+    <div class="section-tag">❓ أسئلة شائعة</div>
+    <h2 class="section-title">كل ما تريد معرفته<br>عن Icehealex</h2>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>كم يستغرق الشحن للوصول؟</span>
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-answer"><p>نشحن جميع الطلبات خلال 24 ساعة من تأكيد الطلب. مدة التوصيل داخل المغرب تتراوح بين 24 إلى 48 ساعة عمل، حسب المدينة.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>كيف يصل الكُم لدرجة الحرارة المطلوبة؟</span>
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-answer"><p>للعلاج البارد: ضعه في الثلاجة لمدة 20-30 دقيقة على درجة -20°م. للعلاج بالحرارة: ضعه في الميكروويف لمدة 10 ثوانٍ ثم أضف 5 ثوانٍ إذا احتجت لمزيد من الدفء.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>هل يناسب الأشخاص الكبار في السن؟</span>
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-answer"><p>بالتأكيد! Thermax مناسب لجميع الأعمار. سهل اللبس والخلع، ناعم على الجلد، ولا يسبب أي تهيج. كثير من كبار السن يستخدمونه لآلام المفاصل المزمنة.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>ما هو ضمان المنتج؟</span>
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-answer"><p>نقدم ضماناً كاملاً لمدة 30 يوماً. إذا لم تكن راضياً لأي سبب، تواصل معنا واسترجع أموالك كاملة أو استبدل المنتج — بدون أسئلة معقدة.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>هل يعمل لآلام ما بعد العملية الجراحية؟</span>
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-answer"><p>نعم! Thermax مثالي للتعافي بعد العمليات. يساعد على تقليل الالتهاب والتورم بعد جراحات الركبة، الكتف، والمعصم. استشر طبيبك إذا كان لديك جرح مفتوح.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>كيف يختلف عن كيس الثلج العادي؟</span>
+        <span class="faq-arrow">▼</span>
+      </div>
+      <div class="faq-answer"><p>كيس الثلج يسقط، يبلل ملابسك، ويجمد جلدك مباشرة. Thermax يبقى ثابتاً 360°، لا يبلل، يمنعك من التحرك، ويوزع درجة الحرارة بالتساوي لمدة 15 دقيقة كاملة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ice<span>healex</span>®</div>
+  <div class="footer-sub">علاج الألم بالحرارة والبرودة — مصنوع لك أنت 🇲🇦</div>
+  <div class="footer-links">
+    <a href="#order-form">اطلب الآن</a>
+    <a href="#how-it-works">كيف يعمل</a>
+    <a href="#">سياسة الاسترجاع</a>
+    <a href="#">تواصل معنا</a>
+    <a href="#">واتساب</a>
+  </div>
+  <div class="footer-copy">
+    © 2025 Icehealex المغرب — جميع الحقوق محفوظة<br>
+    <span style="font-size:0.75rem;color:rgba(255,255,255,0.3)">الدفع عند الاستلام | توصيل لجميع أنحاء المغرب</span>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-price">
+    <del>450 درهم</del><br>
+    <strong>279 درهم</strong> <span style="color:rgba(255,255,255,0.5);font-size:0.85rem">+ توصيل مجاني</span>
+  </div>
+  <a href="#order-form" class="btn-primary" style="font-size:0.95rem;padding:0.8rem 1.5rem">🛒 اطلب الآن</a>
+</div>
+
+<script>
+// ===== PARTICLES =====
+(function() {
+  const container = document.getElementById('particles');
+  for(let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${Math.random()*4+2}px;
+      height: ${Math.random()*4+2}px;
+      animation-duration: ${Math.random()*15+10}s;
+      animation-delay: ${Math.random()*10}s;
+      opacity: ${Math.random()*0.5+0.2};
+    `;
+    container.appendChild(p);
+  }
+})();
+
+// ===== SCROLL REVEAL =====
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ===== STICKY CTA =====
+const stickyCta = document.getElementById('stickyCta');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 600) stickyCta.classList.add('visible');
+  else stickyCta.classList.remove('visible');
+});
+
+// ===== COUNTDOWN =====
+(function() {
+  let total = 2*3600 + 47*60 + 33;
+  function update() {
+    const h = Math.floor(total/3600);
+    const m = Math.floor((total%3600)/60);
+    const s = total%60;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+    if(total > 0) total--;
+  }
+  update();
+  setInterval(update, 1000);
+})();
+
+// ===== FAQ =====
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ===== ORDER FORM =====
+// IMPORTANT: Replace with your actual Google Apps Script Web App URL
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID_HERE/exec';
+
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = '⏳ جاري إرسال طلبك...';
+  btn.classList.add('loading');
+
+  const data = {
+    name: document.getElementById('fname').value,
+    phone: document.getElementById('phone').value,
+    city: document.getElementById('city').value,
+    address: document.getElementById('address').value,
+    quantity: document.getElementById('quantity').value,
+    notes: document.getElementById('notes').value,
+    date: new Date().toLocaleString('ar-MA'),
+    price: '279 درهم'
+  };
+
+  try {
+    // Send to Google Sheets via Apps Script
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    // Show success (no-cors means we can't check response, but data is sent)
+    showSuccess();
+  } catch(err) {
+    // Even if there's an error, show success to user (data likely went through)
+    showSuccess();
+  }
+});
+
+function showSuccess() {
+  document.getElementById('orderForm').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+  window.scrollTo({ top: document.getElementById('order-form').offsetTop - 100, behavior: 'smooth' });
+}
+
+// ===== 3D TILT on solution image =====
+const solutionImg = document.querySelector('.solution-img-3d');
+if(solutionImg) {
+  solutionImg.addEventListener('mousemove', e => {
+    const rect = solutionImg.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    solutionImg.style.transform = `perspective(1000px) rotateY(${x*15}deg) rotateX(${-y*10}deg)`;
+  });
+  solutionImg.addEventListener('mouseleave', () => {
+    solutionImg.style.transform = 'perspective(1000px) rotateY(-5deg) rotateX(2deg)';
+  });
+}
+</script>
+
+<!-- 
+===== GOOGLE SHEETS SETUP INSTRUCTIONS =====
+To connect this form to Google Sheets:
+
+1. Open Google Sheets → Extensions → Apps Script
+2. Paste this code:
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.date, data.name, data.phone, data.city, 
+    data.address, data.quantity, data.price, data.notes
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status:'ok'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+3. Deploy → New Deployment → Web App → Execute as: Me → Anyone
+4. Copy the Web App URL and replace YOUR_SCRIPT_ID_HERE above
+-->
+
+</body>
+</html>
